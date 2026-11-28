@@ -97,3 +97,7 @@ footer .f-il a{text-decoration:none;font-size:13.5px}
 footer .alt{border-top:1px solid #22344a;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 .wa-sabit{position:fixed;right:14px;bottom:14px;z-index:20;box-shadow:0 10px 26px -8px rgba(0,0,0,.45)}
 @media(min-width:761px){.wa-sabit{display:none}}
+
+.gorsel{margin:20px 0 6px;padding:0}
+.gorsel img{width:100%;border-radius:16px;border:1px solid var(--line);background:#fff}
+.gorsel figcaption{margin-top:8px;font-size:13.5px;color:var(--muted);text-align:center}
