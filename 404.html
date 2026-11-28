@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261128">
+<link rel="stylesheet" href="/assets/site.css?v=0175d285">
 
 </head>
 <body>
@@ -40,6 +40,27 @@
   <p>Umut Yanardağ bağımsız bir Google reklam uzmanıdır; Google'ın çalışanı ya da temsilcisi değildir. Hizmet, ofislerinin bulunduğu Bartın ve İstanbul Esenyurt dışındaki bütün il ve ilçelere uzaktan verilir.</p>
   <div class="alt"><span>© 2026 Umut Yanardağ · <a href="/">Google reklamcı</a></span><span>Ajans: <a href="https://www.web4medya.com/" rel="noopener">Web4Medya</a> · <a href="/sitemap.xml">Site haritası</a></span></div>
 </div></footer>
+<div class="hg" id="hgBalon" role="status" aria-live="polite" aria-hidden="true" inert>
+  <img class="hg-foto" src="/assets/umut-yanardag.webp" alt="Umut Yanardağ" width="52" height="52" loading="lazy">
+  <div class="hg-ic">
+    <span class="hg-rozet">%20 İndirim</span>
+    <p class="hg-baslik">Hoşgeldin indirimini kaçırma :)</p>
+    <button type="button" class="hg-kod" data-code="Web2026" aria-label="İndirim kodunu kopyala: Web2026"><span>%20 İndirim Kodun: <b>Web2026</b></span><span class="hg-kopya">Kopyala</span></button>
+    <p class="hg-metin">İlk siparişinde kullanmayı unutma!</p>
+    <a class="hg-btn" href="https://wa.me/905303158752?text=Merhaba%2C%20%2520%20indirim%20kuponumu%20%28Web2026%29%20kullanmak%20ve%20sipari%C5%9F%20vermek%20istiyorum." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L4 22v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg> %20 İndirim kuponunu kullanmak ve sipariş vermek istiyorum</a>
+    <p class="hg-not">İlk sipariş için geçerlidir.</p>
+  </div>
+  <button class="hg-kapat" type="button" aria-label="Kapat">×</button>
+</div>
+<script>
+(function(){var n=document.getElementById('hgBalon');if(!n)return;var K='uy-hosgeldin-kapatildi-v1';
+try{if(sessionStorage.getItem(K)==='1')return;}catch(e){}
+function goster(){n.classList.add('ac');n.setAttribute('aria-hidden','false');n.removeAttribute('inert');}
+function gizle(){n.classList.remove('ac');n.setAttribute('aria-hidden','true');n.setAttribute('inert','');try{sessionStorage.setItem(K,'1');}catch(e){}}
+var kb=n.querySelector('.hg-kod'),kl=n.querySelector('.hg-kopya');
+kb.addEventListener('click',function(){try{navigator.clipboard.writeText(kb.dataset.code).then(function(){kl.textContent='Kopyalandı';setTimeout(function(){kl.textContent='Kopyala';},2000);},function(){});}catch(e){}});
+n.querySelector('.hg-kapat').addEventListener('click',gizle);setTimeout(goster,5000);})();
+</script>
 <a class="btn-wa wa-sabit" href="https://wa.me/905303158752?text=Merhaba%20Umut%20Bey%2C%20Google%20reklam%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L4 22v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg> WhatsApp</a>
 </body>
 </html>
