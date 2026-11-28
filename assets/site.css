@@ -85,6 +85,13 @@ ol.adim li::before{content:counter(a);position:absolute;left:14px;top:13px;width
 .cip a b{display:block;font-family:"Sora",sans-serif;font-size:15.5px;font-weight:700}
 .cip a span{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:1px}
 .cip a:hover{border-color:var(--blue);transform:translateY(-1px)}
+.cip a{background:linear-gradient(180deg,#fff 0%,#eef4fc 100%)}
+.cip a.resim{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:104px;border:0;overflow:hidden;background-color:#16365f;background-size:cover;background-position:center;box-shadow:0 8px 20px -12px rgba(13,27,42,.55)}
+.cip a.resim::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,42,.08) 0%,rgba(13,27,42,.45) 45%,rgba(13,27,42,.9) 100%);transition:opacity .2s}
+.cip a.resim b,.cip a.resim span{position:relative;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.cip a.resim span{color:rgba(255,255,255,.88)}
+.cip a.resim:hover b{color:#fff}
+.cip a.resim:hover::before{opacity:.8}
 .cip a:hover b{color:var(--blue-d)}
 @media(max-width:560px){.cip{grid-template-columns:1fr 1fr;gap:8px}.cip a{padding:9px 11px}.cip a b{font-size:14.5px}.cip a span{font-size:11.5px}}
 #iller h3{margin:26px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line);font-size:18px}
