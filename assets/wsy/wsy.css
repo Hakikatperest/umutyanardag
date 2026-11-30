@@ -344,3 +344,17 @@
 .wsy-terms{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:640px){.wsy-terms{grid-template-columns:1fr}}
 .wsy-term h3{font-size:18px}
+
+/* ═══ Google reklam fiyatları sayfası: hesaplayıcı + rakam kutuları ═══ */
+.grf-calc{margin:24px 0 10px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 14px 34px -18px rgba(15,23,42,.22);overflow:hidden}
+.grf-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding:22px}
+.grf-in label{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
+.grf-in select,.grf-in input{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:#fff}
+.grf-in select:focus,.grf-in input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.grf-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.grf-out div,.grf-stat div{background:var(--soft);padding:16px 14px;text-align:center}
+.grf-out small,.grf-stat small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.grf-out b,.grf-stat b{display:block;font-family:"Sora","Inter",sans-serif;font-size:clamp(18px,2.6vw,23px);font-weight:800;color:var(--blue);white-space:nowrap}
+.grf-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px 0}
+.grf-stat div{border:1px solid var(--line);border-radius:14px;background:#fff}
+@media(max-width:640px){.grf-in{grid-template-columns:1fr;padding:18px}.grf-out{grid-template-columns:repeat(2,minmax(0,1fr))}}
