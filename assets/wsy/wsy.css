@@ -358,3 +358,5 @@
 .grf-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px 0}
 .grf-stat div{border:1px solid var(--line);border-radius:14px;background:#fff}
 @media(max-width:640px){.grf-in{grid-template-columns:1fr;padding:18px}.grf-out{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wsy-q h3 .qn{flex:0 0 auto;background:var(--blue);color:#fff;font-size:12.5px;font-weight:800;border-radius:8px;padding:3px 9px;margin-top:2px;font-family:"Inter",system-ui,sans-serif}
+.wsy-body p,.wsy-body li{overflow-wrap:anywhere}
