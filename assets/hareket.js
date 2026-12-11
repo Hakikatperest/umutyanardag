@@ -1,3 +1,14 @@
+/* telefon menüsü */
+(function(){
+  var d=document,h=d.documentElement,dg=d.querySelector('.menu-dugme'),pn=d.getElementById('mobil-menu'),pr=d.querySelector('.mobil-perde');
+  if(!dg||!pn)return;
+  function ayar(ac){h.classList.toggle('menu-acik',ac);dg.setAttribute('aria-expanded',ac?'true':'false');dg.setAttribute('aria-label',ac?'Menüyü kapat':'Menüyü aç')}
+  dg.addEventListener('click',function(){ayar(!h.classList.contains('menu-acik'))});
+  if(pr)pr.addEventListener('click',function(){ayar(false)});
+  pn.addEventListener('click',function(e){if(e.target.closest('a'))ayar(false)});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-acik')){ayar(false);dg.focus()}});
+  window.addEventListener('resize',function(){if(window.innerWidth>760)ayar(false)});
+})();
 /* umutyanardag.com hareket katmanı. İçerik HTML'de hazırdır; bu betik yalnızca görünüm ekler.
    JS yoksa, IntersectionObserver yoksa ya da "hareketi azalt" açıksa hiçbir şey gizlenmez. */
 (function(){
