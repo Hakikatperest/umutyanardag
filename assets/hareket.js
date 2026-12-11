@@ -1,0 +1,72 @@
+/* umutyanardag.com hareket katmanı. İçerik HTML'de hazırdır; bu betik yalnızca görünüm ekler.
+   JS yoksa, IntersectionObserver yoksa ya da "hareketi azalt" açıksa hiçbir şey gizlenmez. */
+(function(){
+  var d=document,w=window;
+  if(!('IntersectionObserver' in w)||(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var Q=function(s,k){return Array.prototype.slice.call((k||d).querySelectorAll(s))};
+  var B='section:not(.hero):not(.ic-bas) ';
+  var gruplar=[
+    ['bas',B+'h2'],
+    ['yazi',B+'.prose>p,'+B+'.prose>h3,'+B+'.prose>ul:not(.sert),'+B+'.prose>ol,'+B+'.prose>.not,'+B+'.ikili>div>*'],
+    ['gor',B+'figure.gorsel,'+B+'.kaydir,.harita'],
+    ['kart',B+'.sert>li,'+B+'.yorumlar>*,'+B+'.fiyat>div,'+B+'.ilgili>li,'+B+'.kartlar>li,'+B+'details'],
+    ['kutu',B+'.cta']
+  ];
+  var vh=w.innerHeight,hedef=[],dots=d.querySelector('.brand .dots');
+  gruplar.forEach(function(g){Q(g[1]).forEach(function(e){
+    if(e.hrT||e.closest('.cta')&&g[0]!=='kutu')return;
+    var r=e.getBoundingClientRect();
+    if(r.top<vh*.95)return;                       /* ilk ekranda olan öğeye dokunma */
+    e.hrT=g[0];e.classList.add('hr-g','hr-'+g[0]);
+    if(g[0]==='gor'){var ik=e.closest('.ikili');if(ik)e.classList.add(ik.classList.contains('ters')?'hr-sol':'hr-sag')}
+    hedef.push(e);
+  })});
+  function hop(){if(!dots)return;dots.classList.remove('hr-hop');void dots.offsetWidth;dots.classList.add('hr-hop')}
+  var io=new IntersectionObserver(function(es){
+    var i=0;es.forEach(function(x){
+      if(!x.isIntersecting)return;var e=x.target;io.unobserve(e);
+      var gec=e.hrT==='kart'?Math.min(i++*85,510):(e.hrT==='yazi'?Math.min(i++*40,160):0);
+      e.style.transitionDelay=gec+'ms';e.classList.add('hr-in');
+      if(e.hrT==='bas')hop();
+      if(e.hrT==='kutu')konfeti(e);
+      setTimeout(function(){e.classList.remove('hr-g','hr-in','hr-'+e.hrT,'hr-sol','hr-sag');e.style.transitionDelay=''},gec+1300);
+    });
+  },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  hedef.forEach(function(e){io.observe(e)});
+
+  /* sayılar: görünür olunca 0'dan değerine sayar (HTML'deki değer aynen korunur) */
+  var say=new IntersectionObserver(function(es){es.forEach(function(x){
+    if(!x.isIntersecting)return;var e=x.target;say.unobserve(e);
+    var son=e.textContent,m=son.match(/^(\D*)(\d[\d.]*)(.*)$/);if(!m)return;
+    var n=parseInt(m[2].replace(/\./g,''),10),t0=null,sure=1100;if(!n)return;
+    function kare(t){if(!t0)t0=t;var p=Math.min((t-t0)/sure,1),k=1-Math.pow(1-p,3);
+      e.textContent=p<1?m[1]+Math.round(n*k).toLocaleString('tr-TR')+m[3]:son;if(p<1)requestAnimationFrame(kare)}
+    requestAnimationFrame(kare);
+  })},{threshold:.6});
+  Q('.stats b,.fiyat b').forEach(function(e){say.observe(e)});
+
+  /* üstte Google renkli ilerleme çizgisi */
+  var bar=d.createElement('div');bar.className='hr-ilerleme';bar.setAttribute('aria-hidden','true');d.body.appendChild(bar);
+  var bekle=false;function ilerle(){bekle=false;var h=d.documentElement.scrollHeight-w.innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(w.scrollY/h,1):0)+')'}
+  w.addEventListener('scroll',function(){if(!bekle){bekle=true;requestAnimationFrame(ilerle)}},{passive:true});ilerle();
+
+  /* kapanış kutusu: Google renkli konfeti (bir kez) */
+  function konfeti(kutu){
+    var k=d.createElement('span');k.className='hr-konfeti';k.setAttribute('aria-hidden','true');
+    var renk=['#4285f4','#ea4335','#fbbc05','#34a853'];
+    for(var i=0;i<30;i++){var p=d.createElement('i'),a=Math.random()*Math.PI*2,u=90+Math.random()*190;
+      p.style.cssText='background:'+renk[i%4]+';--x:'+Math.round(Math.cos(a)*u)+'px;--y:'+Math.round(Math.sin(a)*u-70)+'px;--r:'+Math.round(Math.random()*540-270)+'deg;animation-delay:'+(350+Math.random()*180)+'ms;'+(i%3?'':'border-radius:2px;');
+      k.appendChild(p)}
+    kutu.classList.add('hr-kutu-ana');kutu.appendChild(k);setTimeout(function(){k.remove()},2600);
+  }
+
+  /* fare olan cihazlarda: kartlar fareye doğru eğilir, kapanış kutusunda ışık fareyi izler */
+  if(w.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    Q('.fiyat>div,.sert a,.yorumlar>*').forEach(function(e){
+      e.addEventListener('pointermove',function(o){if(e.classList.contains('hr-g'))return;var r=e.getBoundingClientRect(),x=(o.clientX-r.left)/r.width-.5,y=(o.clientY-r.top)/r.height-.5;
+        e.style.transition='transform .12s';e.style.transform='perspective(900px) rotateX('+(-y*7).toFixed(2)+'deg) rotateY('+(x*7).toFixed(2)+'deg) translateY(-4px)'});
+      e.addEventListener('pointerleave',function(){e.style.transition='transform .5s';e.style.transform=''});
+    });
+    Q('.cta').forEach(function(e){e.classList.add('hr-isik');e.addEventListener('pointermove',function(o){var r=e.getBoundingClientRect();e.style.setProperty('--mx',(o.clientX-r.left)+'px');e.style.setProperty('--my',(o.clientY-r.top)+'px')})});
+  }
+})();
