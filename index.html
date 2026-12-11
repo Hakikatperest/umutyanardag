@@ -208,7 +208,7 @@ var K='uy-chat-v1',d={};try{d=JSON.parse(sessionStorage.getItem(K)||'{}')||{};}c
 function yaz(){try{sessionStorage.setItem(K,JSON.stringify(d));}catch(e){}}
 if(!d.t0){d.t0=Date.now();yaz();}
 var ses=null,bekleyen=false,caliyor=false,goster=false;
-try{ses=new Audio('/assets/bildirim-v2.mp3');ses.preload='auto';ses.volume=.85;}catch(e){}
+try{ses=new Audio('/assets/ses/1-yumusak-iki-nota.mp3');ses.preload='auto';ses.volume=.85;}catch(e){}
 function rozetAc(){if(goster||d.read||chat.classList.contains('open'))return;goster=true;rozet.hidden=false;hap.setAttribute('aria-label','Uzmana Danış: 1 yeni mesaj');}
 function cal(){if(d.ring||!ses){rozetAc();return;}if(caliyor)return;caliyor=true;try{var s=ses.play();if(s&&s.then){s.then(function(){caliyor=false;d.ring=1;bekleyen=false;yaz();rozetAc();},function(){caliyor=false;bekleyen=true;});}else{caliyor=false;d.ring=1;yaz();rozetAc();}}catch(e){caliyor=false;bekleyen=true;}}
 function dokunus(){if(bekleyen&&!d.read&&!chat.classList.contains('open'))cal();}
