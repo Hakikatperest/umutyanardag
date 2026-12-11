@@ -51,7 +51,7 @@ function kur(){clearInterval(z);if(matchMedia('(prefers-reduced-motion:reduce)')
 n.forEach(function(b,i){b.addEventListener('click',function(){git(i);kur()})});
 nv.querySelector('.geri').addEventListener('click',function(){git((a-1+n.length)%n.length);kur()});nv.querySelector('.ileri').addEventListener('click',function(){git((a+1)%n.length);kur()});
 s.addEventListener('scroll',function(){var i=Math.round(s.scrollLeft/s.clientWidth);if(hedef>-1){if(Math.abs(s.scrollLeft-hedef*s.clientWidth)<2){hedef=-1;clearTimeout(hz)}return}if(i!==a)sec(i)},{passive:true});
-s.addEventListener('touchstart',function(){dur=true;hedef=-1},{passive:true});s.addEventListener('touchend',function(){dur=false;kur()},{passive:true});
+var tx=0,ty=0,tl=0;s.addEventListener('touchstart',function(e){dur=true;hedef=-1;var t=e.touches[0];tx=t.clientX;ty=t.clientY;tl=s.scrollLeft},{passive:true});s.addEventListener('touchend',function(e){dur=false;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty,son=s.scrollWidth-s.clientWidth;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&tl>=son-3)git(0);else if(dx>0&&tl<=3)git(n.length-1)}kur()},{passive:true});
 s.addEventListener('mouseenter',function(){dur=true});s.addEventListener('mouseleave',function(){dur=false});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){gor=e[0].isIntersecting},{threshold:.4}).observe(s);
 addEventListener('resize',function(){s.scrollLeft=a*s.clientWidth});kur()})();</script>
