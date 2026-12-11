@@ -18,7 +18,7 @@
 
 <link rel="preload" href="/assets/font/gs-temel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/font/gs-tr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/uy.css?v=14fdbcee">
+<link rel="stylesheet" href="/assets/uy.css?v=256c632a">
 <script async src="https://www.web4medya.com/w4t.js" data-key="w4-31rl615hj8bcj1va"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "@id": "https://umutyanardag.com/iletisim/#sayfa", "url": "https://umutyanardag.com/iletisim/", "name": "İletişim | Google Ads Reklam Uzmanı Umut Yanardağ", "description": "İletişim bilgilerim: 0530 315 87 52 numaralı telefon ve WhatsApp hattı, e-posta adresim ve İstanbul ofisimin konumu. İletişim için dilediğiniz yolu seçin.", "inLanguage": "tr-TR", "isPartOf": {"@type": "WebSite", "@id": "https://umutyanardag.com/#site", "name": "Umut Yanardağ - Google Ads Reklam Uzmanı", "url": "https://umutyanardag.com/"}, "about": {"@id": "https://umutyanardag.com/#umut"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Anasayfa", "item": "https://umutyanardag.com/"}, {"@type": "ListItem", "position": 2, "name": "İletişim", "item": "https://umutyanardag.com/iletisim/"}]}</script>
@@ -98,7 +98,7 @@ var K='uy-chat-v1',d={};try{d=JSON.parse(sessionStorage.getItem(K)||'{}')||{};}c
 function yaz(){try{sessionStorage.setItem(K,JSON.stringify(d));}catch(e){}}
 if(!d.t0){d.t0=Date.now();yaz();}
 var ses=null,bekleyen=false,caliyor=false,goster=false;
-try{ses=new Audio('/assets/ses/1-yumusak-iki-nota.mp3');ses.preload='auto';ses.volume=.85;}catch(e){}
+try{ses=new Audio('/assets/bildirim.mp3');ses.preload='auto';ses.volume=.85;}catch(e){}
 function rozetAc(){if(goster||d.read||chat.classList.contains('open'))return;goster=true;rozet.hidden=false;hap.setAttribute('aria-label','Uzmana Danış: 1 yeni mesaj');}
 function cal(){if(d.ring||!ses){rozetAc();return;}if(caliyor)return;caliyor=true;try{var s=ses.play();if(s&&s.then){s.then(function(){caliyor=false;d.ring=1;bekleyen=false;yaz();rozetAc();},function(){caliyor=false;bekleyen=true;});}else{caliyor=false;d.ring=1;yaz();rozetAc();}}catch(e){caliyor=false;bekleyen=true;}}
 function dokunus(){if(bekleyen&&!d.read&&!chat.classList.contains('open'))cal();}
@@ -119,6 +119,6 @@ if(!d.read){setTimeout(bildir,Math.max(0,7000-(Date.now()-d.t0)));}
 })();
 </script>
 
-<script src="/assets/hareket.js?v=4eec5aa5" defer></script>
+<script src="/assets/hareket.js?v=39494084" defer></script>
 </body>
 </html>

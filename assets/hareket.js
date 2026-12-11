@@ -45,6 +45,12 @@
   },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
   hedef.forEach(function(e){io.observe(e)});
 
+  /* dört renkli çizgiler: her göründüğünde baştan çizilir */
+  var ciz=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){ciz.unobserve(x.target);x.target.classList.add('hr-cz')}})},{threshold:.7});
+  Q(B+'h2').forEach(function(e){if(e.closest('.cta'))return;e.classList.add('hr-c');ciz.observe(e)});
+  var slayt=d.querySelector('.hero-slayt');
+  if(slayt){slayt.classList.add('hr-s');var sio=new IntersectionObserver(function(es){es.forEach(function(x){x.target.classList.toggle('hr-aktif',x.isIntersecting)})},{root:slayt,threshold:.6});Q('.sl',slayt).forEach(function(e){sio.observe(e)})}
+
   /* sayılar: görünür olunca 0'dan değerine sayar (HTML'deki değer aynen korunur) */
   var say=new IntersectionObserver(function(es){es.forEach(function(x){
     if(!x.isIntersecting)return;var e=x.target;say.unobserve(e);
