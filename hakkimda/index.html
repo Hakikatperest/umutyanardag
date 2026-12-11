@@ -18,7 +18,7 @@
 <link rel="preload" as="image" href="/assets/google-reklam-uzmani-w640.webp" imagesrcset="/assets/google-reklam-uzmani-w640.webp 640w, /assets/google-reklam-uzmani-w800.webp 800w" imagesizes="(max-width:899px) 92vw, 400px" fetchpriority="high">
 <link rel="preload" href="/assets/font/gs-temel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/font/gs-tr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/uy.css?v=618410a6">
+<link rel="stylesheet" href="/assets/uy.css?v=46b62225">
 <script async src="https://www.web4medya.com/w4t.js" data-key="w4-31rl615hj8bcj1va"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "@id": "https://umutyanardag.com/hakkimda/#sayfa", "url": "https://umutyanardag.com/hakkimda/", "name": "Umut Yanardağ Kimdir? | Google Ads Reklam Uzmanı", "description": "Umut Yanardağ; 9 yıllık tecrübeli, 6 Google sertifikalı Google Ads Reklam Uzmanı. Reklam kurulumu ve yönetiminin yanı sıra teknik destek hizmeti de veriyor.", "inLanguage": "tr-TR", "isPartOf": {"@type": "WebSite", "@id": "https://umutyanardag.com/#site", "name": "Umut Yanardağ - Google Ads Reklam Uzmanı", "url": "https://umutyanardag.com/"}, "about": {"@id": "https://umutyanardag.com/#umut"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://umutyanardag.com/#umut", "name": "Umut Yanardağ", "jobTitle": "Google Ads Reklam Uzmanı", "url": "https://umutyanardag.com/", "image": "https://umutyanardag.com/assets/google-reklam-uzmani.webp", "worksFor": {"@type": "Organization", "name": "Web4Medya", "url": "https://www.web4medya.com/"}, "knowsAbout": ["Google Ads", "Google reklam yönetimi", "Dönüşüm takibi", "Yerel reklamcılık"], "sameAs": ["https://linktr.ee/googleadsreklamuzmani", "https://instagram.com/web4medya", "https://www.youtube.com/@web4medya"], "telephone": "+905303158752", "email": "umut.web4medya@gmail.com"}</script>
@@ -114,7 +114,7 @@ if(!d.t0){d.t0=Date.now();yaz();}
 var ses=null,bekleyen=false;
 function cal(){if(d.ring)return;try{if(!ses){ses=new Audio('/assets/bildirim.mp3');ses.volume=.7;}var s=ses.play();if(s&&s.then){s.then(function(){d.ring=1;bekleyen=false;yaz();},function(){bekleyen=true;});}}catch(e){bekleyen=true;}}
 function dokunus(){if(bekleyen)cal();}
-document.addEventListener('pointerdown',dokunus,true);document.addEventListener('keydown',dokunus,true);
+['pointerdown','pointerup','touchend','click','keydown'].forEach(function(t){document.addEventListener(t,dokunus,true);});
 function bildir(){if(d.read||chat.classList.contains('open'))return;rozet.hidden=false;hap.setAttribute('aria-label','Uzmana Danış: 1 yeni mesaj');cal();}
 function simdi(){var t=new Date();return ('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);}
 var geldi=false;

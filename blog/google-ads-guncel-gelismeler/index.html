@@ -18,7 +18,7 @@
 <link rel="preload" as="image" href="/assets/blog/google-ads-guncel-gelismeler-w768.webp" imagesrcset="/assets/blog/google-ads-guncel-gelismeler-w768.webp 768w, /assets/blog/google-ads-guncel-gelismeler.webp 1536w" imagesizes="(max-width:899px) 92vw, 480px" fetchpriority="high">
 <link rel="preload" href="/assets/font/gs-temel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/font/gs-tr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/uy.css?v=618410a6">
+<link rel="stylesheet" href="/assets/uy.css?v=46b62225">
 <script async src="https://www.web4medya.com/w4t.js" data-key="w4-31rl615hj8bcj1va"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://umutyanardag.com/blog/google-ads-guncel-gelismeler/#yazi", "mainEntityOfPage": "https://umutyanardag.com/blog/google-ads-guncel-gelismeler/", "url": "https://umutyanardag.com/blog/google-ads-guncel-gelismeler/", "headline": "Google Ads'te Güncel Gelişmeler: Reklamlarınızı Nasıl Etkiliyor?", "description": "Google Ads güncel gelişmeler: AI Max, Talep Yaratma'ya taşınan görüntülü reklamlar ve geçersiz tıklama raporu. Google Ads güncel gelişmeler sizi nasıl etkiler?", "inLanguage": "tr-TR", "datePublished": "2026-12-11T09:00:00+03:00", "dateModified": "2026-12-11T09:00:00+03:00", "image": "https://umutyanardag.com/assets/blog/google-ads-guncel-gelismeler.webp", "author": {"@type": "Person", "@id": "https://umutyanardag.com/#umut", "name": "Umut Yanardağ", "url": "https://umutyanardag.com/"}, "publisher": {"@type": "Person", "@id": "https://umutyanardag.com/#umut", "name": "Umut Yanardağ", "url": "https://umutyanardag.com/"}, "isPartOf": {"@type": "Blog", "@id": "https://umutyanardag.com/blog/#sayfa", "name": "Umut Yanardağ Blog", "url": "https://umutyanardag.com/blog/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Anasayfa", "item": "https://umutyanardag.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://umutyanardag.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Google Ads'te Güncel Gelişmeler", "item": "https://umutyanardag.com/blog/google-ads-guncel-gelismeler/"}]}</script>
@@ -105,7 +105,7 @@ if(!d.t0){d.t0=Date.now();yaz();}
 var ses=null,bekleyen=false;
 function cal(){if(d.ring)return;try{if(!ses){ses=new Audio('/assets/bildirim.mp3');ses.volume=.7;}var s=ses.play();if(s&&s.then){s.then(function(){d.ring=1;bekleyen=false;yaz();},function(){bekleyen=true;});}}catch(e){bekleyen=true;}}
 function dokunus(){if(bekleyen)cal();}
-document.addEventListener('pointerdown',dokunus,true);document.addEventListener('keydown',dokunus,true);
+['pointerdown','pointerup','touchend','click','keydown'].forEach(function(t){document.addEventListener(t,dokunus,true);});
 function bildir(){if(d.read||chat.classList.contains('open'))return;rozet.hidden=false;hap.setAttribute('aria-label','Uzmana Danış: 1 yeni mesaj');cal();}
 function simdi(){var t=new Date();return ('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);}
 var geldi=false;
