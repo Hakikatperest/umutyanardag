@@ -87,3 +87,32 @@
     Q('.cta').forEach(function(e){e.classList.add('hr-isik');e.addEventListener('pointermove',function(o){var r=e.getBoundingClientRect();e.style.setProperty('--mx',(o.clientX-r.left)+'px');e.style.setProperty('--my',(o.clientY-r.top)+'px')})});
   }
 })();
+/* WhatsApp kaynak mesajı (2026-12-14): hazır mesajın başına ziyaretçinin hangi sayfadan yazdığını ekler */
+(function(){
+  var SITE='web4medya.com', NO='905303158752';
+  function kaynak(){
+    var p=location.pathname.replace(/\/+$/,'')||'/';
+    if(p==='/') return SITE+' sitenizden ulaşıyorum.';
+    if(p==='/blog') return SITE+' blog sayfanızdan ulaşıyorum.';
+    var h=document.querySelector('h1'), t=((h&&h.textContent)||document.title||p).replace(/\s+/g,' ').trim();
+    if(t.length>90) t=t.slice(0,87).trim()+'…';
+    return SITE+'’daki “'+t+'” '+(p.indexOf('/blog/')===0?'yazınızdan':'sayfanızdan')+' ulaşıyorum.';
+  }
+  function isle(a){
+    if(!a||a.getAttribute('data-wa-kaynak')) return;
+    var h=a.getAttribute('href')||''; if(h.indexOf(NO)<0) return;
+    var m=h.match(/[?&]text=([^&#]*)/), eski='';
+    if(m){ try{ eski=decodeURIComponent(m[1].replace(/\+/g,' ')); }catch(e){ eski=''; } }
+    var ek=eski.replace(/^\s*merhaba(lar)?\s*[,.!]?\s*/i,'').trim();
+    if(ek) ek=' '+ek.charAt(0).toLocaleUpperCase('tr')+ek.slice(1);
+    var yeni='text='+encodeURIComponent('Merhaba, '+kaynak()+ek);
+    h = m ? h.replace(/([?&])text=[^&#]*/, '$1'+yeni) : h+(h.indexOf('?')<0?'?':'&')+yeni;
+    a.setAttribute('href',h); a.setAttribute('data-wa-kaynak','1');
+  }
+  var SEC='a[href*="wa.me/"],a[href*="api.whatsapp.com/"]';
+  function tara(){ var l=document.querySelectorAll(SEC); for(var i=0;i<l.length;i++) isle(l[i]); }
+  function tik(e){ var a=e.target&&e.target.closest?e.target.closest(SEC):null; if(a) isle(a); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tara); else tara();
+  window.addEventListener('load',tara);
+  ['pointerdown','touchstart','mousedown','click','auxclick','contextmenu','focusin'].forEach(function(t){ document.addEventListener(t,tik,true); });
+})();
