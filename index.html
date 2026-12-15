@@ -51,9 +51,10 @@
 .ana details.pk .detay{margin:4px 0 10px}
 .ana .pk-link{text-align:center;margin:18px 0 0}
 .ana .pk-link a{color:var(--blue);font-weight:500}
-.ana .yorumlar.serit{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:8px -20px 0;padding:4px 20px 10px}
+.ana .yorumlar.serit{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:8px -20px 0;padding:4px 20px 10px}
 .ana .yorumlar.serit::-webkit-scrollbar{display:none}
 .ana .yorumlar.serit li{flex:0 0 min(330px,80vw);box-sizing:border-box;scroll-snap-align:center;margin:0}
+.ana .yorumlar.serit>li.hr-g{opacity:1;transform:none;transition:none;will-change:auto}
 .serit-ok{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .serit-ok button{width:44px;height:44px;border:0;border-radius:50%;background:#edf2fa;color:#1f1f1f;font:400 26px/1 system-ui;cursor:pointer}
 .serit-ok button:hover{background:#d3e3fd}
