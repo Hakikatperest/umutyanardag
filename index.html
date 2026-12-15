@@ -29,21 +29,18 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Google Ads Reklam Uzmanı Umut Yanardağ ile Çalışma Süreci", "description": "Google Ads reklam uzmanı Umut Yanardağ ile çalışma süreci: talep ve hesap analizi, sıfırdan kurulum, yayın ve teslim, günlük reklam yönetimi, sahte tıklama koruması.", "thumbnailUrl": "https://umutyanardag.com/assets/video/google-ads-reklam-uzmani-umut-yanardag-kapak.webp", "contentUrl": "https://umutyanardag.com/assets/video/google-ads-reklam-uzmani-umut-yanardag.mp4", "uploadDate": "2026-12-07T19:46:00+03:00", "duration": "PT1M23S", "inLanguage": "tr"}</script>
 <style id="kisa-duzen">
 .duvar .hap[data-ad]::after{content:attr(data-ad)}
-.ana .duvar{display:block;height:auto;max-width:none;margin:0;padding:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.ana .duvar .kol{flex-direction:row;width:max-content;animation:seritKay 48s linear infinite}
-.ana .duvar:hover .kol{animation-play-state:paused}
+.ana .duvar{display:block;height:auto;max-width:none;margin:0;padding:6px 0 10px;position:relative;overflow:hidden}
+.ana .duvar::before,.ana .duvar::after{content:"";position:absolute;top:0;bottom:0;width:9%;z-index:1;pointer-events:none}
+.ana .duvar::before{left:0;background:linear-gradient(90deg,var(--duvar-zemin,#fff),rgba(255,255,255,0))}
+.ana .duvar::after{right:0;background:linear-gradient(270deg,var(--duvar-zemin,#fff),rgba(255,255,255,0))}
+.ana .duvar .kol{flex-direction:row;width:max-content;animation:seritKay 48s linear infinite;animation-play-state:paused}
+.ana .duvar.akis .kol{animation-play-state:running}
+.ana .duvar.akis:hover .kol{animation-play-state:paused}
 @keyframes seritKay{to{transform:translateX(-50%)}}
 .ana .duvar .dk{width:184px;margin:0 14px 0 0;padding:10px 10px 12px;border-radius:24px;justify-content:space-between}
 .ana .duvar .hap{font-size:13px;padding:6px 10px;min-height:46px}
 .ana .duvar .dk img{width:132px}
-.ana .kutular{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:26px;padding-bottom:26px}
-.ana .kutular a{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:22px;padding:16px;color:var(--ink);text-decoration:none;box-shadow:0 1px 3px rgba(60,64,67,.2);transition:box-shadow .2s,transform .2s}
-.ana .kutular a:hover{box-shadow:0 10px 26px -10px rgba(60,64,67,.4);transform:translateY(-2px)}
-.ana .kutular a:focus-visible,.p-kapat:focus-visible,.serit-ok button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
-.ana .kutular i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;flex:0 0 auto}
-.ana .kutular svg{width:24px;height:24px}
-.ana .kutular b{display:block;font-weight:600;font-size:16.5px;line-height:1.25}
-.ana .kutular small{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--muted)}
+.p-kapat:focus-visible,.serit-ok button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 .ana main>section:not(.hero){padding:34px 0}
 .ana section.hero{padding-bottom:0}
 .ana .fiyat,.ana .fiyat.uc{margin-top:24px;margin-bottom:22px}
@@ -63,6 +60,7 @@
 .ana details.kaynak{max-width:620px;margin:8px auto 0;text-align:center}
 .ana details.kaynak summary{font-size:14px;color:var(--muted)}
 .ana details.kaynak summary::after{float:none;margin-left:8px;font-size:16px}
+html{scrollbar-gutter:stable}
 .pencere-acik{overflow:hidden}
 dialog.pencere{border:0;padding:0;margin:auto auto 0;width:100%;max-width:none;height:94vh;height:94dvh;max-height:none;border-radius:26px 26px 0 0;background:#fff;color:inherit;overflow:auto;overscroll-behavior:contain}
 dialog.pencere::backdrop{background:rgba(15,23,42,.55)}
@@ -80,8 +78,6 @@ dialog.pencere h3{scroll-margin-top:70px}
 dialog.duz{position:static;height:auto}
 @media(max-width:899px){.ana .card-me img.portre{aspect-ratio:5/4;object-position:50% 0}}
 @media(min-width:900px){
-.ana .kutular{grid-template-columns:repeat(3,1fr);gap:16px}
-.ana .kutular a{flex-direction:row;align-items:center;padding:20px}
 .ana main>section:not(.hero){padding:44px 0}
 .ana #sss>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 .ana #sss h2{grid-column:1/-1}
@@ -92,10 +88,16 @@ dialog.pencere .ikili{grid-template-columns:minmax(0,1fr) 340px;gap:36px}
 dialog.pencere .ikili.ters{grid-template-columns:340px minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:no-preference){dialog.pencere[open]{animation:pAc .24s ease-out}@keyframes pAc{from{opacity:0;transform:translateY(28px)}}}
-@media(prefers-reduced-motion:reduce){.ana .duvar .kol{animation:none}.ana .kutular a{transition:none}}
+@media(prefers-reduced-motion:reduce){.ana .duvar .kol{animation:none}}
+.ana .yaz.bitti .yaz-gonder{animation:none;position:relative}
+.ana .yaz.bitti .yaz-gonder::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px rgba(37,211,102,.55);pointer-events:none;animation:yazHalka 2.4s ease-out infinite}
+@keyframes yazHalka{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(1.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ana .yaz.bitti .yaz-gonder::after{animation:none;opacity:0}}
 </style>
 <style id="katman-duzen">
 .ana main>section.katman{padding:20px 0 30px}
+.katman{position:relative;--p:calc(100vh - 64px)}
+@supports(height:1svh){.katman{--p:calc(100svh - 64px)}}
 .katman ol{list-style:none;margin:0;padding:0}
 .katman li{margin:0;padding:0}.katman li::before,.katman li::marker{content:none}
 .katman li a{display:flex;gap:14px;color:var(--ink);text-decoration:none;padding:13px 16px;border-radius:20px}
@@ -104,56 +106,54 @@ dialog.pencere .ikili.ters{grid-template-columns:340px minmax(0,1fr)}
 .katman li small{display:block;margin-top:6px;font-size:15.5px;line-height:1.5;color:var(--ink2)}
 .katman li u{display:inline-block;margin-top:12px;padding:9px 20px;border-radius:999px;background:#0b57d0;color:#fff;font-size:15px;font-weight:500;text-decoration:none}
 .katman li a:focus-visible,.kt-nav button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
-.kt-sahne,.kt-nav{display:none}
-.kt-js{height:calc(100vh + 200vh);height:calc(100svh + 200vh)}
-.kt-js.kt-sade{height:auto}
-.kt-js .kt-sabit{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);display:flex;align-items:center;overflow:hidden}
-.kt-js.kt-sade .kt-sabit{position:static;height:auto}
-.kt-js .kt-ic{width:100%;box-sizing:border-box}
 .katman h2{margin-bottom:0!important}
-.kt-js .kt-sahne{display:grid;place-items:end center;height:clamp(270px,calc(100svh - 400px),430px);cursor:pointer}
-.kt-yigin{position:relative;width:var(--k);height:var(--k);--k:clamp(168px,29svh,236px);margin-bottom:calc(var(--k)*-.08);transform-style:preserve-3d;transform:rotateX(57deg) rotateZ(38deg)}
-.cam{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(var(--z,0));transition:transform .6s cubic-bezier(.25,.8,.3,1);--o:1}
-.cam.ust{--o:.2}
-.cam>*{position:absolute;inset:0;border-radius:26px;box-sizing:border-box;opacity:var(--o);transition:opacity .45s,background-color .45s,border-color .45s}
-.cam i{border:2px solid rgba(120,130,145,.34)}
-.cam i:nth-child(1){border-color:rgba(90,100,115,.6)}
-.cam i:nth-child(2){transform:translateZ(1.6px)}.cam i:nth-child(3){transform:translateZ(3.2px)}.cam i:nth-child(4){transform:translateZ(4.8px)}.cam i:nth-child(5){transform:translateZ(6.4px)}.cam i:nth-child(6){transform:translateZ(8px)}
-.cam .yuz{transform:translateZ(9.6px);border:2px solid #fff;outline:1px solid rgba(120,130,145,.5);outline-offset:-1px;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(240,243,248,.9));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px}
-.cam .yuz svg{width:46px;height:46px}
-.cam .yuz b{font-weight:500;font-size:17px;line-height:1.2;color:#1f1f1f}
-.cam .yuz>*{opacity:0;transition:opacity .3s}
-.cam.on .yuz>*,.cam.ust:first-child .yuz>*{opacity:1}
-.cam.on i{border-color:rgba(var(--c),.55)}
-.cam.on i:nth-child(1){border-color:rgba(var(--c),.95);box-shadow:0 0 34px rgba(var(--c),.35)}
-.cam.on .yuz{background:linear-gradient(135deg,rgba(var(--c),.16),rgba(var(--c),.34)),rgba(255,255,255,.86);border-color:rgba(255,255,255,.9);outline-color:rgba(var(--c),.9)}
+.kt-sahne,.kt-nav,.kt-adim{display:none}
+.ana main>section.kt-pin{padding:0;height:calc(var(--p) + 64px + 200vh)}
+.kt-pin .kt-sabit{position:sticky;top:64px;height:var(--p);display:flex;align-items:center;overflow:hidden}
+.kt-pin .kt-ic{width:100%;box-sizing:border-box}
+.kt-pin .kt-adim{display:block;position:absolute;left:0;width:1px;visibility:hidden;pointer-events:none;top:calc((100% - var(--p))*var(--i)/6);height:calc((100% - var(--p))/6)}
+.kt-pin .kt-adim:last-child{height:calc((100% - var(--p))/6 + var(--p))}
+.kt-js .kt-sahne{display:grid;place-items:end center;height:clamp(270px,calc(100vh - 400px),430px);height:clamp(270px,calc(100svh - 400px),430px);cursor:pointer}
+.kt-yigin{position:relative;width:var(--k);height:var(--k);--k:clamp(168px,29vh,236px);margin-bottom:calc(var(--k)*-.08);--m:matrix(.788,.3353,-.6157,.4292,0,0)}
+@supports(height:1svh){.kt-yigin{--k:clamp(168px,29svh,236px)}}
+.cam{position:absolute;inset:0;box-sizing:border-box;border-radius:26px;border:1px solid rgba(120,130,145,.55);background:linear-gradient(135deg,#fff,#f1f4f8);box-shadow:inset 0 0 0 2px #fff,1.8px 2.3px 0 #cfd5dd,3.6px 4.6px 0 #eef1f5,5.4px 6.9px 0 #cfd5dd,7.2px 9.3px 0 #eef1f5,9px 11.6px 0 #aab2be;transform:translateY(var(--y,0px)) var(--m);transition:transform .6s cubic-bezier(.25,.8,.3,1),opacity .45s;will-change:transform,opacity}
+.cam.ust{opacity:.2}
+.cam .ic{position:absolute;inset:-1px;box-sizing:border-box;border-radius:26px;border:1px solid rgba(var(--c),.9);background:linear-gradient(135deg,rgba(var(--c),.16),rgba(var(--c),.34)),#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),1.8px 2.3px 0 rgba(var(--c),.8),3.6px 4.6px 0 rgba(var(--c),.35),5.4px 6.9px 0 rgba(var(--c),.8),7.2px 9.3px 0 rgba(var(--c),.35),9px 11.6px 0 rgb(var(--c)),9px 11.6px 22px rgba(var(--c),.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px;opacity:0;transition:opacity .45s;will-change:opacity}
+@supports(color:color-mix(in srgb,red 50%,#fff)){.cam .ic{box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),1.8px 2.3px 0 color-mix(in srgb,rgb(var(--c)) 78%,#fff),3.6px 4.6px 0 color-mix(in srgb,rgb(var(--c)) 30%,#fff),5.4px 6.9px 0 color-mix(in srgb,rgb(var(--c)) 78%,#fff),7.2px 9.3px 0 color-mix(in srgb,rgb(var(--c)) 30%,#fff),9px 11.6px 0 rgb(var(--c)),9px 11.6px 22px rgba(var(--c),.4)}}
+.cam.on .ic,.cam.ust:first-child .ic{opacity:1}
+.cam .ic svg{width:46px;height:46px;flex:none}
+.cam .ic b{font-weight:500;font-size:17px;line-height:1.2;color:#1f1f1f}
 .kt-js .kt-nav{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .kt-nav span{margin-right:auto;font-size:15.5px;color:var(--muted)}.kt-nav span b{margin-left:8px;font-weight:500;color:#0b57d0}
 .kt-nav button{width:46px;height:46px;border-radius:50%;border:1px solid #dde3ea;background:#fff;color:#1f1f1f;font:400 20px/1 system-ui;cursor:pointer}
 .kt-nav button:hover{background:#edf2fa}.kt-nav button:disabled{opacity:.35;cursor:default}
 @media(max-width:899px){
-.kt-js li{display:none}.kt-js li.on{display:block}
-.kt-js li a{padding:12px 0 0}
-.kt-js li a{position:relative}
-.kt-js li b{padding-right:96px}.kt-js li small{margin-top:18px}
+.kt-js ol{display:grid}
+.kt-js li{grid-area:1/1;visibility:hidden;opacity:0}
+.kt-js li.on{visibility:visible;opacity:1;transition:opacity .3s}
+.kt-js li a{position:relative;padding:12px 0 0}
+.kt-js li b{padding-right:96px}
+.kt-js li small{margin-top:18px}
 .kt-js li u{position:absolute;right:0;top:8px;margin:0;padding:8px 18px}
-.kt-js ol{min-height:118px}
-.ana .kt-js h2,.ana .katman.kt-js h2{font-size:clamp(18px,5.4vw,24px);white-space:nowrap}
+.ana .katman.kt-js h2{font-size:clamp(18px,5.4vw,24px);white-space:nowrap}
 .uy-adv{transition:opacity .25s,visibility .25s}
 .kt-acik .uy-adv{opacity:0;visibility:hidden}
 }
 @media(min-width:900px){
 .kt-js .kt-ic{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;align-items:center}
 .katman h2{grid-column:1/-1}
-.kt-js .kt-sahne{order:2;height:min(520px,calc(100svh - 210px))}
-.kt-yigin{--k:clamp(200px,38svh,290px)}
+.kt-js .kt-sahne{order:2;height:min(520px,calc(100vh - 210px));height:min(520px,calc(100svh - 210px))}
+.kt-yigin{--k:clamp(200px,38vh,290px)}
+@supports(height:1svh){.kt-yigin{--k:clamp(200px,38svh,290px)}}
 .kt-js li small,.kt-js li u{display:none}
-.kt-js li.on small{display:block}.kt-js li.on u{display:inline-block}
+.kt-js li.on small{display:block;min-height:4.5em}
+.kt-js li.on u{display:inline-block}
 .kt-js li{opacity:.62;transition:opacity .3s}.kt-js li.on,.kt-js li:hover{opacity:1}
 .kt-js li.on a{background:rgba(var(--c),.1)}
 .kt-js li a{padding:9px 16px}
 }
-@media(prefers-reduced-motion:reduce){.cam,.cam>*{transition:none}}
+@media(min-width:1000px){.kt-js li.on small{min-height:3em}}
+@media(prefers-reduced-motion:reduce){.cam,.cam .ic,.kt-js li{transition:none}}
 </style>
 </head>
 <body class="ana">
@@ -201,28 +201,50 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[
 </section>
 <section class="katman" id="katmanlar"><div class="kt-sabit"><div class="wrap kt-ic">
 <h2>Reklamınızın Arkasında Neler Var?</h2>
-<div class="kt-sahne" aria-hidden="true"><div class="kt-yigin"><div class="cam" style="--c:66,133,244"><i></i><i></i><i></i><i></i><i></i><i></i><div class="yuz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#1a73e8" fill-rule="evenodd"><path d="M12 2l2.4 2.1 3.2-.3 1 3 2.7 1.7-.9 3 .9 3-2.7 1.7-1 3-3.2-.3L12 21l-2.4-2.1-3.2.3-1-3-2.7-1.7.9-3-.9-3 2.7-1.7 1-3 3.2.3zM10.9 15.3l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4z"/></svg><b>Neden Ben?</b></div></div><div class="cam" style="--c:52,168,83"><i></i><i></i><i></i><i></i><i></i><i></i><div class="yuz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#188038" fill-rule="evenodd"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg><b>Hizmetlerim</b></div></div><div class="cam" style="--c:234,67,53"><i></i><i></i><i></i><i></i><i></i><i></i><div class="yuz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#c5221f" fill-rule="evenodd"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><b>Nasıl Çalışırım?</b></div></div><div class="cam" style="--c:251,188,5"><i></i><i></i><i></i><i></i><i></i><i></i><div class="yuz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#8a5a00" fill-rule="evenodd"><path d="M12 2l8 3v6c0 5-3.4 9.5-8 11-4.6-1.5-8-6-8-11V5zm-1.1 14.2l6-6-1.4-1.4-4.6 4.6-2.1-2.1-1.4 1.4z"/></svg><b>Sahte Tıklama Koruması</b></div></div><div class="cam" style="--c:66,133,244"><i></i><i></i><i></i><i></i><i></i><i></i><div class="yuz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#1a73e8" fill-rule="evenodd"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><b>Reklam Uzmanı Ne Yapar?</b></div></div><div class="cam" style="--c:52,168,83"><i></i><i></i><i></i><i></i><i></i><i></i><div class="yuz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#188038" fill-rule="evenodd"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v2h10V7zm0 4v2h10v-2zm0 4v2h6v-2z"/></svg><b>Paket Ayrıntıları</b></div></div></div></div>
+<div class="kt-sahne" aria-hidden="true"><div class="kt-yigin"><div class="cam" style="--c:66,133,244;z-index:6"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#1a73e8" fill-rule="evenodd"><path d="M12 2l2.4 2.1 3.2-.3 1 3 2.7 1.7-.9 3 .9 3-2.7 1.7-1 3-3.2-.3L12 21l-2.4-2.1-3.2.3-1-3-2.7-1.7.9-3-.9-3 2.7-1.7 1-3 3.2.3zM10.9 15.3l5.2-5.2-1.4-1.4-3.8 3.8-1.6-1.6-1.4 1.4z"/></svg><b>Neden Ben?</b></div></div><div class="cam" style="--c:52,168,83;z-index:5"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#188038" fill-rule="evenodd"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg><b>Hizmetlerim</b></div></div><div class="cam" style="--c:234,67,53;z-index:4"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#c5221f" fill-rule="evenodd"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4z"/></svg><b>Nasıl Çalışırım?</b></div></div><div class="cam" style="--c:251,188,5;z-index:3"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#8a5a00" fill-rule="evenodd"><path d="M12 2l8 3v6c0 5-3.4 9.5-8 11-4.6-1.5-8-6-8-11V5zm-1.1 14.2l6-6-1.4-1.4-4.6 4.6-2.1-2.1-1.4 1.4z"/></svg><b>Sahte Tıklama Koruması</b></div></div><div class="cam" style="--c:66,133,244;z-index:2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#1a73e8" fill-rule="evenodd"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><b>Reklam Uzmanı Ne Yapar?</b></div></div><div class="cam" style="--c:52,168,83;z-index:1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#188038" fill-rule="evenodd"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4v2h10V7zm0 4v2h10v-2zm0 4v2h6v-2z"/></svg><b>Paket Ayrıntıları</b></div></div></div></div>
 <div class="kt-yazi"><div class="kt-nav"><span>Katmanları keşfedin <b>1/6</b></span><button type="button" aria-label="Önceki katman">←</button><button type="button" aria-label="Sonraki katman">→</button></div>
 <ol><li style="--c:66,133,244"><a href="#umut-yanardag-kimdir" aria-haspopup="dialog"><em>01</em><span><b>Neden Ben?</b><small>9 yıllık tecrübem, 6 Google sertifikam ve neredeyse her sektörden referanslarım.</small><u>İncele</u></span></a></li><li style="--c:52,168,83"><a href="#hizmetler" aria-haspopup="dialog"><em>02</em><span><b>Hizmetlerim</b><small>Hesap açılışından raporlamaya yaptığım işler ve yönettiğim bir hesabın 1 aylık verileri.</small><u>İncele</u></span></a></li><li style="--c:234,67,53"><a href="#calisma-surecim" aria-haspopup="dialog"><em>03</em><span><b>Nasıl Çalışırım?</b><small>İlk WhatsApp mesajından rapora kadar süreç nasıl ilerliyor? Videosu da içinde.</small><u>İncele</u></span></a></li><li style="--c:251,188,5"><a href="#sahte-tiklama" aria-haspopup="dialog"><em>04</em><span><b>Sahte Tıklama Koruması</b><small>Şüpheli tıklamaları yakalayıp engelleyen panelim, gerçek bir örnekle.</small><u>İncele</u></span></a></li><li style="--c:66,133,244"><a href="#google-ads-uzmani" aria-haspopup="dialog"><em>05</em><span><b>Reklam Uzmanı Ne Yapar?</b><small>Reklam uzmanının işi bakiye yüklemekten ibaret değil. Sorun her zaman reklamda da olmayabilir.</small><u>İncele</u></span></a></li><li style="--c:52,168,83"><a href="#paket-detaylari" aria-haspopup="dialog"><em>06</em><span><b>Paket Ayrıntıları</b><small>Kurulum, yönetim ve teknik destek paketlerinde neler yapıyorum, tek tek.</small><u>İncele</u></span></a></li></ol></div>
 </div></div></section>
 <script>(function(){
-var s=document.querySelector('.katman'),b=s.querySelector('.kt-sabit'),y=s.querySelector('.kt-sahne'),P=[].slice.call(s.querySelectorAll('.cam')),L=[].slice.call(s.querySelectorAll('li')),B=s.querySelectorAll('.kt-nav button'),say=s.querySelector('.kt-nav b'),n=P.length,a=-1,sade=matchMedia('(prefers-reduced-motion:reduce)').matches,bekle=false;
-s.classList.add('kt-js');if(sade)s.classList.add('kt-sade');
-function sec(i){i=Math.max(0,Math.min(n-1,i));if(i===a)return;a=i;
-  var K=15,alt=(n-1-a)*K+(a<n-1?58:0);
-  P.forEach(function(p,j){p.style.setProperty('--z',(j>a?(n-1-j)*K:j===a?alt:alt+104+(a-1-j)*K)+'px');p.className='cam'+(j===a?' on':j<a?' ust':'')});
-  L.forEach(function(l,j){l.className=j===a?'on':''});
+var d=document,h=d.documentElement,s=d.querySelector('.katman');if(!s)return;
+var b=s.querySelector('.kt-sabit'),y=s.querySelector('.kt-sahne'),yg=s.querySelector('.kt-yigin'),P=[].slice.call(s.querySelectorAll('.cam')),L=[].slice.call(s.querySelectorAll('li')),B=s.querySelectorAll('.kt-nav button'),say=s.querySelector('.kt-nav b'),n=P.length,a=-1,f=1,pin=false,ic=[],io,gen=0,yuk=0,io_var='IntersectionObserver' in window,
+klip=io_var&&'ResizeObserver' in window&&window.matchMedia&&window.CSS&&CSS.supports&&CSS.supports('overflow','clip'),
+/* sabitleme kararı ekran ölçüsü okunmadan verilir; sayfa açılırken tarayıcıya erken düzen hesabı yaptırılmaz */
+mq=klip?matchMedia('(min-height:620px) and (prefers-reduced-motion:no-preference)'):null;
+s.classList.add('kt-js');
+/* katmanların dikey konumu: yalnızca transform değişir, sayfa düzeni hiç yeniden hesaplanmaz */
+function yerles(){var K=15*f,alt=(n-1-a)*K+(a<n-1?58*f:0);
+  P.forEach(function(p,j){var z=j>a?(n-1-j)*K:j===a?alt:alt+104*f+(a-1-j)*K;p.style.setProperty('--y',(-.8387*z).toFixed(1)+'px')})}
+function sec(i){i=Math.max(0,Math.min(n-1,i));if(i===a)return;a=i;yerles();
+  P.forEach(function(p,j){var c='cam'+(j===a?' on':j<a?' ust':'');if(p.className!==c)p.className=c});
+  L.forEach(function(l,j){var c=j===a?'on':'';if(l.className!==c)l.className=c});
   say.textContent=(a+1)+'/'+n;B[0].disabled=a===0;B[1].disabled=a===n-1}
-function yol(){return s.offsetHeight-b.offsetHeight}
-function bas(){return s.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(b).top)}
-function bak(){bekle=false;var p=(scrollY-bas())/yol();document.documentElement.classList.toggle('kt-acik',p>-.12&&p<1.06);sec(Math.floor(Math.max(0,Math.min(.999,p))*n))}
-function git(i){if(sade)return sec(i);scrollTo({top:bas()+yol()*(i+.5)/n,behavior:'smooth'})}
+function git(i){i=Math.max(0,Math.min(n-1,i));if(!pin)return sec(i);
+  scrollTo({top:s.getBoundingClientRect().top+scrollY-64+(s.offsetHeight-b.offsetHeight)*(i+.5)/n,behavior:'smooth'})}
+/* adım takibi: kaydırma olayı dinlenmez; görünmez adım işaretleri ekranın üst çizgisine değince haber verir */
+function izle(){if(io){io.disconnect();io=null}ic=[];if(!pin)return;
+  io=new IntersectionObserver(function(es){es.forEach(function(x){ic[x.target.__i]=x.isIntersecting});if(!pin)return;for(var j=0;j<n;j++)if(ic[j]){sec(j);break}},{rootMargin:'-64px 0px 0px 0px'});
+  [].forEach.call(s.querySelectorAll('.kt-adim'),function(e){io.observe(e)})}
+function mod(){var k=!!mq&&mq.matches;if(k!==pin){pin=k;s.classList.toggle('kt-pin',pin);izle()}}
+for(var k=0;k<n;k++){var e=d.createElement('i');e.className='kt-adim';e.style.setProperty('--i',k);e.__i=k;s.appendChild(e)}
+sec(0);mod();
 B[0].addEventListener('click',function(){git(a-1)});B[1].addEventListener('click',function(){git(a+1)});
 y.addEventListener('click',function(){L[a].querySelector('a').click()});
-if(sade)sec(0);else{addEventListener('scroll',function(){if(!bekle){bekle=true;requestAnimationFrame(bak)}},{passive:true});addEventListener('resize',bak);bak()}
+/* sahne küçükse katman aralıkları ona göre sıkışır (boyut bilgisi düzen zorlamadan gelir) */
+if('ResizeObserver' in window)new ResizeObserver(function(){if(!gen){gen=innerWidth;yuk=innerHeight}var o=Math.max(.5,Math.min(1,(y.clientHeight-.802*yg.offsetWidth-4)/186));if(Math.abs(o-f)>.02){f=o;yerles()}}).observe(y);
+/* telefonda adres çubuğunun açılıp kapanması yeniden kurulum gerektirmez; ekran dönerse ya da pencere değişirse kurulur */
+if(mq)addEventListener('resize',function(){var w=innerWidth,v=innerHeight;if(gen&&w===gen&&Math.abs(v-yuk)<160)return;gen=w;yuk=v;mod()});
+if(io_var){new IntersectionObserver(function(es){h.classList.toggle('kt-acik',es[es.length-1].intersectionRatio>=.55)},{threshold:[.55]}).observe(b);
+/* bölüme uzaktan yaklaşılırken (sayfa içi atlamalarda da) doğru adım önceden hazır olur */
+new IntersectionObserver(function(es){var x=es[es.length-1],r=x.boundingClientRect;if(!pin||!x.isIntersecting)return;if(r.top>0)sec(0);else if(r.bottom<0)sec(n-1)},{rootMargin:'100% 0px'}).observe(s)}
 })();</script>
-<div class="duvar-kap"><div class="duvar" aria-hidden="true"><div class="kol"><div class="dk t-mavi"><span class="hap"><i></i>Arama Ağı Reklamları</span><img src="/assets/duvar/arama-agi.webp" alt="" width="320" height="346" decoding="async" fetchpriority="low"></div><div class="dk t-yesil"><span class="hap"><i></i>Görüntülü Reklam Ağı</span><img src="/assets/duvar/goruntulu-reklam-agi.webp" alt="" width="320" height="346" decoding="async" fetchpriority="low"></div><div class="dk t-kirmizi"><span class="hap"><i></i>YouTube Video Reklamları</span><img src="/assets/duvar/youtube-video.webp" alt="" width="320" height="346" decoding="async" fetchpriority="low"></div><div class="dk t-sari"><span class="hap"><i></i>Alışveriş Reklamları</span><img src="/assets/duvar/alisveris.webp" alt="" width="320" height="346" decoding="async" fetchpriority="low"></div><div class="dk t-mavi"><span class="hap"><i></i>Maksimum Performans Reklamları</span><img src="/assets/duvar/maksimum-performans.webp" alt="" width="320" height="346" decoding="async" fetchpriority="low"></div><div class="dk t-kirmizi"><span class="hap"><i></i>Talep Yaratma Reklamları</span><img src="/assets/duvar/talep-yaratma.webp" alt="" width="320" height="346" decoding="async" fetchpriority="low"></div><div class="dk t-yesil"><span class="hap"><i></i>Uygulama Reklamları</span><img src="/assets/duvar/uygulama.webp" alt="" width="320" height="346" decoding="async" fetchpriority="low"></div></div></div>
-<script>(function(){var k=document.querySelector('.duvar .kol');[].slice.call(k.children).forEach(function(e){var c=e.cloneNode(true),h=c.querySelector('.hap');h.setAttribute('data-ad',h.textContent);h.lastChild.remove();k.appendChild(c)})})();</script>
+<div class="duvar-kap"><div class="duvar" aria-hidden="true"><div class="kol"><div class="dk t-mavi"><span class="hap"><i></i>Arama Ağı Reklamları</span><img src="/assets/duvar/arama-agi.webp" alt="" width="320" height="346" decoding="async" loading="lazy"></div><div class="dk t-yesil"><span class="hap"><i></i>Görüntülü Reklam Ağı</span><img src="/assets/duvar/goruntulu-reklam-agi.webp" alt="" width="320" height="346" decoding="async" loading="lazy"></div><div class="dk t-kirmizi"><span class="hap"><i></i>YouTube Video Reklamları</span><img src="/assets/duvar/youtube-video.webp" alt="" width="320" height="346" decoding="async" loading="lazy"></div><div class="dk t-sari"><span class="hap"><i></i>Alışveriş Reklamları</span><img src="/assets/duvar/alisveris.webp" alt="" width="320" height="346" decoding="async" loading="lazy"></div><div class="dk t-mavi"><span class="hap"><i></i>Maksimum Performans Reklamları</span><img src="/assets/duvar/maksimum-performans.webp" alt="" width="320" height="346" decoding="async" loading="lazy"></div><div class="dk t-kirmizi"><span class="hap"><i></i>Talep Yaratma Reklamları</span><img src="/assets/duvar/talep-yaratma.webp" alt="" width="320" height="346" decoding="async" loading="lazy"></div><div class="dk t-yesil"><span class="hap"><i></i>Uygulama Reklamları</span><img src="/assets/duvar/uygulama.webp" alt="" width="320" height="346" decoding="async" loading="lazy"></div></div></div>
+<script>(function(){var dv=document.querySelector('.duvar'),k=dv.querySelector('.kol'),hazir=false;
+/* kartların ikinci kopyası ve görseller şerit ekrana yaklaşınca hazırlanır; sayfa açılışında hiçbiri inmez */
+function kur(){if(hazir)return;hazir=true;[].slice.call(k.children).forEach(function(e){e.querySelector('img').loading='eager';var c=e.cloneNode(true),h=c.querySelector('.hap');h.setAttribute('data-ad',h.textContent);h.lastChild.remove();k.appendChild(c)})}
+if(!('IntersectionObserver' in window)){kur();dv.classList.add('akis');return}
+var on=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting){on.disconnect();kur()}},{rootMargin:'1200px 0px'});on.observe(dv);
+new IntersectionObserver(function(es){dv.classList.toggle('akis',es[es.length-1].isIntersecting)},{rootMargin:'200px 0px'}).observe(dv)})();</script>
 
 </div>
 
@@ -300,7 +322,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!k.hidden)k
 <p>Talebinizi anladıktan sonra, size ait bir Ads hesabınız varsa öncelikle kurumsal e-posta adresim için sizden yetki alırım. Bu yetkiyle Ads hesabınızı inceler; eksikleri ve yapabileceklerimi size şeffaf şekilde anlatırım. Genellikle ortalama yarım saat içinde durum analizini yapıp size raporlarım; ardından gerekirse yeni kampanya oluşturmayı teklif eder ya da mevcut Ads hesabınızda basit hatalar varsa bunları düzeltmek için size destek olurum.</p>
 </div><figure class="gorsel cizim"><img src="/assets/cizim/google-reklamci-calisma-sureci-w640.webp" srcset="/assets/cizim/google-reklamci-calisma-sureci-w640.webp 640w, /assets/cizim/google-reklamci-calisma-sureci.webp 1200w" sizes="(max-width:640px) 92vw, 560px" alt="Benimle çalışma süreci: WhatsApp mesajı, hesap yetkisi, durum analizi, rapor, teklif" width="1200" height="1280" loading="lazy" decoding="async"></figure></div>
 <p>Bana WhatsApp hattımdan (<a href="https://wa.me/905303158752?text=Merhaba%2C%20Google%20reklam%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum" target="_blank" rel="noopener">0530 315 87 52</a>) yazabilir ya da aynı numaradan <a href="tel:+905303158752">arayabilirsiniz</a>; e-posta adresim <a href="mailto:umut.web4medya@gmail.com">umut.web4medya@gmail.com</a>. WhatsApp üzerinden hem taleplerinize cevap verebilirim hem de sürekli iletişim halinde olup “Daha iyisi için ne yapabiliriz?” diye birlikte hareket edebiliriz. Mesajlara ortalama yanıt sürem 15 dakikadır.</p>
-<figure class="gorsel video"><video controls playsinline preload="none" width="1280" height="720" poster="/assets/video/google-ads-reklam-uzmani-umut-yanardag-kapak.webp" aria-label="Google Ads reklam uzmanı Umut Yanardağ ile çalışma süreci (yazılı anlatım, fon müzikli video)"><source src="/assets/video/google-ads-reklam-uzmani-umut-yanardag.mp4" type="video/mp4"></video><figcaption class="muzik-atif">Müzik: <a href="https://soundcloud.com/riyhsal/saturn" target="_blank" rel="noopener">Saturn</a>, Riyhsal · <a href="https://creativecommons.org/licenses/by/3.0/deed.tr" target="_blank" rel="noopener">CC BY 3.0</a> (kısaltılarak kullanıldı)</figcaption></figure>
+<figure class="gorsel video"><video controls playsinline preload="none" width="1280" height="720" data-kapak="/assets/video/google-ads-reklam-uzmani-umut-yanardag-kapak.webp" aria-label="Google Ads reklam uzmanı Umut Yanardağ ile çalışma süreci (yazılı anlatım, fon müzikli video)"><source src="/assets/video/google-ads-reklam-uzmani-umut-yanardag.mp4" type="video/mp4"></video><figcaption class="muzik-atif">Müzik: <a href="https://soundcloud.com/riyhsal/saturn" target="_blank" rel="noopener">Saturn</a>, Riyhsal · <a href="https://creativecommons.org/licenses/by/3.0/deed.tr" target="_blank" rel="noopener">CC BY 3.0</a> (kısaltılarak kullanıldı)</figcaption></figure>
 </div></section>
 </dialog>
 <dialog class="pencere" aria-label="Sahte Tıklama Koruması">
@@ -348,7 +370,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!k.hidden)k
 </dialog>
 <script>(function(){
 var d=document,h=d.documentElement,P=[].slice.call(d.querySelectorAll('dialog.pencere')),ust=0;
-if(!P.length||!P[0].showModal)return P.forEach(function(p){p.setAttribute('open','');p.classList.add('duz')});
+function kp(k){[].forEach.call(k.querySelectorAll('video[data-kapak]'),function(v){v.poster=v.getAttribute('data-kapak');v.removeAttribute('data-kapak')})}
+if(!P.length||!P[0].showModal){kp(d);return P.forEach(function(p){p.setAttribute('open','');p.classList.add('duz')})}
 var wa=d.querySelector('.cta .sl-ara.wa'),tel=d.querySelector('.cta .sl-ara:not(.wa)');
 P.forEach(function(p){
   var x=d.createElement('button');x.type='button';x.className='p-kapat';x.setAttribute('aria-label','Kapat');x.textContent='\u00d7';p.insertBefore(x,p.firstChild);
@@ -367,7 +390,7 @@ P.forEach(function(p){
 function hedef(){try{return d.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){return null}}
 function bak(){
   var e=hedef(),p=e&&e.closest('dialog.pencere'),o=d.querySelector('dialog.pencere[open]');
-  if(p&&p!==o){p.showModal();h.classList.add('pencere-acik')}
+  if(p&&p!==o){kp(p);p.showModal();h.classList.add('pencere-acik')}
   if(o&&o!==p)o.close();
   if(!p)h.classList.remove('pencere-acik');
   if(p){p.scrollTop=0;if(e.tagName!=='SECTION')e.scrollIntoView({block:'start'})}
