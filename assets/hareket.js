@@ -60,7 +60,7 @@
       e.textContent=p<1?m[1]+Math.round(n*k).toLocaleString('tr-TR')+m[3]:son;if(p<1)requestAnimationFrame(kare)}
     requestAnimationFrame(kare);
   })},{threshold:.6});
-  Q('.stats b,.fiyat b').forEach(function(e){say.observe(e)});
+  Q('.stats b').forEach(function(e){say.observe(e)});   /* fiyatlarda sayma efekti yok (kullanıcı isteği 2026-12-16: pahalı izlenimi veriyor) */
 
   /* üstte Google renkli ilerleme çizgisi */
   var bar=d.createElement('div');bar.className='hr-ilerleme';bar.setAttribute('aria-hidden','true');d.body.appendChild(bar);
