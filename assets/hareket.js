@@ -89,7 +89,7 @@
 })();
 /* WhatsApp kaynak mesajı (2026-12-14): hazır mesajın başına ziyaretçinin hangi sayfadan yazdığını ekler */
 (function(){
-  var SITE='web4medya.com', NO='905303158752';
+  var SITE='umutyanardag.com', NO='905303158752';
   function kaynak(){
     var p=location.pathname.replace(/\/+$/,'')||'/';
     if(p==='/') return SITE+' sitenizden ulaşıyorum.';
@@ -103,7 +103,7 @@
     var h=a.getAttribute('href')||''; if(h.indexOf(NO)<0) return;
     var m=h.match(/[?&]text=([^&#]*)/), eski='';
     if(m){ try{ eski=decodeURIComponent(m[1].replace(/\+/g,' ')); }catch(e){ eski=''; } }
-    var ek=eski.replace(/^\s*merhaba(lar)?\s*[,.!]?\s*/i,'').trim();
+    var ek=eski.replace(/^\s*merhaba(lar)?\s*[,.!]?\s*/i,'').replace(/^web sitenizden ulaşıyorum(\s+ve)?\s*/i,'').trim();
     if(ek) ek=' '+ek.charAt(0).toLocaleUpperCase('tr')+ek.slice(1);
     var yeni='text='+encodeURIComponent('Merhaba, '+kaynak()+ek);
     h = m ? h.replace(/([?&])text=[^&#]*/, '$1'+yeni) : h+(h.indexOf('?')<0?'?':'&')+yeni;
