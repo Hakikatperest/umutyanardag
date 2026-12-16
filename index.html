@@ -100,21 +100,18 @@ dialog.duz{position:static;height:auto}
 .ana .icd .icd-alt a::before{content:none}
 @media(prefers-reduced-motion:reduce){.ana .icd .icd-ac svg{transition:none}}
 </style>
-<style id="g-ilr-stil">
-.g-ilr{position:fixed;right:22px;bottom:38px;z-index:39;padding:10px 17px 11px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.22),0 6px 18px rgba(60,64,67,.14);font-weight:500;font-size:21px;line-height:1;letter-spacing:-.3px;pointer-events:none;user-select:none;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
-.g-ilr.gor{opacity:1;transform:none}
-.g-ilr-ic{position:relative;display:block;white-space:nowrap}
-.g-ilr-gri{color:#c9ccd1}
-.g-ilr-rnk{position:absolute;left:0;top:0;clip-path:inset(-8px calc(100% - var(--p,0%)) -8px 0)}
-.g-ilr-rnk span:nth-child(3n+1){color:#4285f4}
-.g-ilr-rnk span:nth-child(4n+2){color:#ea4335}
-.g-ilr-rnk span:nth-child(3){color:#fbbc05}
-.g-ilr-rnk span:nth-child(5){color:#34a853}
-.g-ilr.tam{animation:gIlrTam .7s cubic-bezier(.2,.8,.2,1)}
-@keyframes gIlrTam{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
-@media(max-width:700px){.g-ilr{right:14px;bottom:36px;font-size:19px;padding:9px 14px 10px}}
-@media(prefers-reduced-motion:reduce){.g-ilr{transition:none}.g-ilr.tam{animation:none}}
-@media print{.g-ilr{display:none}}
+<style id="g-roz-stil">
+.uy-adv-rozet.g-roz{top:-18px;padding:6px 13px 7px;font-size:15.5px;font-weight:700;letter-spacing:-.2px;line-height:1;color:#9aa0a6}
+.g-roz-ic{position:relative;display:block;white-space:nowrap}
+.g-roz-rnk{position:absolute;left:0;top:0;clip-path:inset(-6px calc(100% - var(--p,0%)) -6px 0)}
+.g-roz-rnk span:nth-child(3n+1){color:#4285f4}
+.g-roz-rnk span:nth-child(4n+2){color:#ea4335}
+.g-roz-rnk span:nth-child(3){color:#fbbc05}
+.g-roz-rnk span:nth-child(5){color:#34a853}
+.g-roz.tam{animation:gRozTam .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes gRozTam{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media(max-width:700px){.uy-adv-rozet.g-roz{top:-16px;font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.g-roz.tam{animation:none}}
 </style>
 <style id="ac-stil">
 .ana .alt>details.ac{background:none;border:0;border-radius:0;padding:0;margin:0;max-width:none;width:auto}
@@ -697,13 +694,11 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 addEventListener("hashchange",function(){ac(location.hash)});
 document.addEventListener("toggle",function(e){if(e.target.matches&&e.target.matches("details.ac"))dispatchEvent(new Event("scroll"))},true);
 if(location.hash){ac(location.hash);var h=document.getElementById(location.hash.slice(1));if(h)setTimeout(function(){h.scrollIntoView()},60)}})();</script>
-<div class="g-ilr" aria-hidden="true"><span class="g-ilr-ic"><span class="g-ilr-gri">Google</span><span class="g-ilr-rnk"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span></span></div>
-<script>(function(){var e=document.querySelector(".g-ilr");if(!e)return;var d=document.documentElement,bek=false;function ciz(){bek=false;var m=d.scrollHeight-innerHeight,y=window.scrollY||d.scrollTop,p=m>0?Math.min(1,Math.max(0,y/m)):0;e.style.setProperty("--p",(p*100).toFixed(2)+"%");e.classList.toggle("tam",p>.995)}function iste(){if(!bek){bek=true;requestAnimationFrame(ciz)}}addEventListener("scroll",iste,{passive:true});addEventListener("resize",iste);e.classList.add("gor");ciz()})();</script>
 <div class="uy-adv">
-  <span class="uy-adv-rozet"><span class="d" aria-hidden="true"></span>Müsait</span>
+  <span class="uy-adv-rozet g-roz"><span class="g-roz-ic"><span class="g-roz-gri">Google</span><span class="g-roz-rnk" aria-hidden="true"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span></span></span>
   <span class="uy-adv-yeni" hidden aria-hidden="true">1</span>
-  <a class="uy-adv-btn" href="https://wa.me/905303158752?text=Merhabalar%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan uzmana danış: 0530 315 87 52">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L4 22v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><span class="uy-adv-txt"><span class="t">Uzmana Danış</span><span class="p">0530&nbsp;315&nbsp;87&nbsp;52</span></span>
+  <a class="uy-adv-btn" href="https://wa.me/905303158752?text=Merhabalar%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan Google reklam uzmanına yazın: 0530 315 87 52">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L4 22v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><span class="uy-adv-txt"><span class="t">Reklam Uzmanı</span><span class="p">0530&nbsp;315&nbsp;87&nbsp;52</span></span>
   </a>
 </div>
 <div class="uy-chat" id="uyChat" role="dialog" aria-label="Umut Yanardağ" hidden>
@@ -747,7 +742,7 @@ if(!d.read){setTimeout(bildir,Math.max(0,7000-(Date.now()-d.t0)));}
 })();
 </script>
 
-<script src="/assets/hareket.js?v=7b974521" defer></script>
+<script src="/assets/hareket.js?v=1a138822" defer></script>
 <script src="/assets/cerez.js?v=44c78ba9" defer></script>
 </body>
 </html>

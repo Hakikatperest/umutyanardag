@@ -116,3 +116,6 @@
   window.addEventListener('load',tara);
   ['pointerdown','touchstart','mousedown','click','auxclick','contextmenu','focusin'].forEach(function(t){ document.addEventListener(t,tik,true); });
 })();
+
+/* Sohbet düğmesindeki "Google" rozeti: sayfa kaydırıldıkça Google renkleriyle dolar, sayfa sonunda tam renkli olur */
+(function(){var e=document.querySelector(".g-roz");if(!e)return;var d=document.documentElement,bek=false;function ciz(){bek=false;var m=d.scrollHeight-innerHeight,y=window.scrollY||d.scrollTop,p=m>0?Math.min(1,Math.max(0,y/m)):0;e.style.setProperty("--p",(p*100).toFixed(2)+"%");e.classList.toggle("tam",p>.995)}function iste(){if(!bek){bek=true;requestAnimationFrame(ciz)}}addEventListener("scroll",iste,{passive:true});addEventListener("resize",iste);addEventListener("load",iste);ciz()})();
