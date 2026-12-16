@@ -133,6 +133,13 @@ dialog.duz{position:static;height:auto}
 @media(prefers-reduced-motion:reduce){.ana .alt>details.ac>summary::after{transition:none}}
 @media print{.ana .alt>details.ac>.ac-ic{display:block}}
 </style>
+<style id="gorselli-stil">
+@media(min-width:860px){
+.ana .alt-g.gorselli{grid-template-columns:minmax(0,1fr) minmax(0,var(--g,440px));align-items:start}
+.ana .alt-g.gorselli>article.alt{grid-column:1}
+.ana .alt-g.gorselli>.alt-gor{grid-column:2;grid-row:1/span var(--n,5);align-self:start;position:sticky;top:86px}
+}
+</style>
 <style id="katman-duzen">
 .ana main>section.katman{padding:20px 0 30px}
 .katman{position:relative;--p:calc(100vh - 64px)}
@@ -298,7 +305,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!k.hidden)k
 <p class="b-no">01</p>
 <h2>Google Ads Uzmanı Ne Yapar?</h2>
 <p class="giris">Google Ads uzmanının işi reklamı yayına almakla bitmez; asıl iş o andan sonra başlar. Reklamı kurmak kısa sürer, bütçenin doğru yere gittiğinden emin olmak ise her günün işidir.</p>
-<div class="alt-g">
+<div class="alt-g gorselli" style="--n:3;--g:320px">
 <article class="alt"><details class="ac"><summary><h3 id="google-ads-uzmaninin-gorevleri-nelerdir">Google Ads Uzmanının Görevleri Nelerdir?</h3></summary><div class="ac-ic"><p>Bazı işletmelerden şunu duyuyorum: “Reklam uzmanının tek işi hesaba bakiye yüklemek.” Bu çok, hem de çok büyük bir yanlış. İşini doğru yapan bir uzmanın görev listesi şöyledir:</p>
 <ul>
 <li>Hesap ve kampanya yapısını işletmenin hizmetlerine göre kurmak</li>
@@ -404,7 +411,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!k.hidden)k
 <p class="b-no">06</p>
 <h2>Google Ads Reklam Yönetimi Çalışma Sürecim</h2>
 <p class="giris">Benimle çalışmaya başlayan bir işletme şu beş adımdan geçer. İletişimi WhatsApp üzerinden yürütürüz; mesajlara ortalama yanıt sürem 15 dakikadır.</p>
-<div class="alt-g">
+<div class="alt-g gorselli" style="--n:5;--g:424px">
 <article class="alt"><details class="ac"><summary><h3 id="ilk-analiz-ve-hedef-belirleme">İlk Analiz ve Hedef Belirleme</h3></summary><div class="ac-ic"><p>Bana WhatsApp'tan yazar ya da ararsınız; işinizi ve ne istediğinizi dinlerim.</p>
 <p>Sonra hedefi birlikte koyarız: Hangi hizmetiniz öne çıkacak, hangi bölgelerden müşteri istiyorsunuz, günde kaç arama sizin için yeterli? Hedef net değilse reklamın iyi mi kötü mü gittiğine kimse karar veremez.</p></div></details></article>
 <article class="alt"><details class="ac"><summary><h3 id="kampanya-kurulumu">Kampanya Kurulumu</h3></summary><div class="ac-ic"><p>Kampanya türü, reklam bütçeniz, hedef kitleniz ve dönüşümü hangi yolla almak istediğiniz tam olarak kararlaştırılır. Kesin sonuç olmasa da, aynı bütçeyle yönettiğim diğer reklamlardan aldığım dönüşüm sayıları hakkında size bilgi veririm.</p>
@@ -423,7 +430,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!k.hidden)k
 <p class="b-no">07</p>
 <h2>Google Ads Kurulumu ve Optimizasyonu</h2>
 <p class="giris">Kurulum, sonradan yapılacak her optimizasyonun zeminidir. Yanlış kurulmuş bir hesabı düzeltmek çoğu zaman sıfırdan kurmaktan daha uzun sürer; bu yüzden aşağıdaki beş adımın hiçbirini atlamam.</p>
-<div class="alt-g">
+<div class="alt-g gorselli" style="--n:5;--g:404px">
 <article class="alt"><details class="ac"><summary><h3 id="google-ads-hesap-kurulumu">Google Ads Hesap Kurulumu</h3></summary><div class="ac-ic"><p>Kurulum, size ait sıfır bir Gmail hesabı açmakla başlar. Bu e-postayla sizin adınıza bir Google Ads hesabı oluşturulur, faturalandırma bilgileriniz girilir ve reklamveren doğrulamanız yapılır. Google'ın yeni reklamverenlere verdiği promosyon kodu da bu aşamada hesaba tanımlanır. Hesabı Google'ın önerdiği akıllı modda değil, bütün ayarlara erişebildiğim uzman modunda kurarım.</p>
 <p><strong>Önemli:</strong> Hesap benim değil, sizin adınıza açılır. Benimle çalışmayı bıraksanız bile hesap, içindeki kampanyalar ve biriken veriler sizde kalır.</p></div></details></article>
 <article class="alt"><details class="ac"><summary><h3 id="anahtar-kelime-arastirmasi">Anahtar Kelime Araştırması</h3></summary><div class="ac-ic"><p>Kelimeleri tahminle değil, Google'ın Anahtar Kelime Planlayıcı aracındaki gerçek arama hacimleriyle seçerim. Bir tesisatçı için “tıkanıklık açma” ile “tıkanıklık nasıl açılır” aynı şey değildir: Birincisini yazan usta arar, ikincisini yazan işi kendi çözmeye çalışır.</p>
@@ -554,7 +561,7 @@ new IntersectionObserver(function(es){dv.classList.toggle('akis',es[es.length-1]
 <p class="b-no">13</p>
 <h2>Google Ads Uzmanı Olarak İncelediğim 6 Kritik Alan</h2>
 <p class="giris">Bir hesabı incelerken hep aynı sırayı izlerim, çünkü bu altı alan bir zincirin halkalarıdır: Doğru kelime doğru reklamı, doğru reklam doğru sayfayı ister; maliyet, dönüşüm ve müşteri başına ödediğiniz tutar da bu üçünün sonucudur.</p>
-<div class="alt-g">
+<div class="alt-g gorselli" style="--n:6;--g:520px">
 <article class="alt"><details class="ac"><summary><h3 id="anahtar-kelimeler-ve-arama-niyeti">Anahtar Kelimeler ve Arama Niyeti</h3></summary><div class="ac-ic"><p>Her aramanın arkasında bir niyet vardır. “Kombi neden su akıtır” yazan kişi bilgi arıyor; “kombi servisi” yazan kişi usta arıyor. İkisine de reklam gösterebilirsiniz, ama yalnızca ikincisi bugün telefon açar.</p>
 <p>Bu yüzden bir hesaba baktığımda ilk sorduğum şey “Kaç kelime var?” değil, “Bu kelimeleri yazan kişi ne istiyor?” olur. Bütçenin büyük kısmı hizmet arayan niyete gitmelidir.</p></div></details></article>
 <article class="alt"><details class="ac"><summary><h3 id="reklam-kalitesi-ve-alaka-duzeyi">Reklam Kalitesi ve Alaka Düzeyi</h3></summary><div class="ac-ic"><p>Google her anahtar kelimeye 1 ile 10 arasında bir Kalite Puanı verir ve bunu üç şeye bakarak hesaplar: beklenen tıklama oranı, reklamın aramayla alaka düzeyi ve açılış sayfası deneyimi.</p>
