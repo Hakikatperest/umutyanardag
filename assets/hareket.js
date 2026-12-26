@@ -87,26 +87,38 @@
     Q('.cta').forEach(function(e){e.classList.add('hr-isik');e.addEventListener('pointermove',function(o){var r=e.getBoundingClientRect();e.style.setProperty('--mx',(o.clientX-r.left)+'px');e.style.setProperty('--my',(o.clientY-r.top)+'px')})});
   }
 })();
-/* WhatsApp kaynak mesajı (2026-12-14): hazır mesajın başına ziyaretçinin hangi sayfadan yazdığını ekler */
+/* WhatsApp hazır mesajı (2026-12-14, 2026-12-26 yenilendi): ziyaretçinin hangi sayfadan yazdığını TEK düz cümlede söyler.
+   Bağlantının kendi mesajında kaynak zaten yazıyorsa ("web sitenizden ulaşıyorum", "… yazınızı okudum") ikinci kez eklenmez. */
 (function(){
   var SITE='umutyanardag.com', NO='905303158752';
-  function kaynak(){
+  function kaynak(blog){
     var p=location.pathname.replace(/\/+$/,'')||'/';
-    if(p==='/') return SITE+' sitenizden ulaşıyorum.';
-    if(p==='/blog') return SITE+' blog sayfanızdan ulaşıyorum.';
+    if(p==='/') return SITE+' sitenizden ulaşıyorum';
+    if(p==='/blog') return SITE+' blog sayfanızdan ulaşıyorum';
     var h=document.querySelector('h1'), t=((h&&h.textContent)||document.title||p).replace(/\s+/g,' ').trim();
     if(t.length>90) t=t.slice(0,87).trim()+'…';
-    return SITE+'’daki “'+t+'” '+(p.indexOf('/blog/')===0?'yazınızdan':'sayfanızdan')+' ulaşıyorum.';
+    t=t.replace(/[“"]([^”"]*)[”"]/g,'‘$1’');
+    return blog ? SITE+'’da “'+t+'” yazınızı okudum' : SITE+'’daki “'+t+'” sayfanızdan ulaşıyorum';
+  }
+  function mesaj(eski){
+    var blog=/^\/blog\/./.test(location.pathname),
+        s=eski.match(/^\s*merhaba(?:lar)?(\s+(?:umut bey|web4medya))?\s*[,.!]?\s*/i),
+        selam='Merhaba'+(s&&s[1]?s[1]:'')+', ',
+        ek=eski.slice(s?s[0].length:0).replace(/^web sitenizden ulaşıyorum(\s+ve)?[\s,.]*/i,'');
+    if(blog) ek=ek.replace(/^["“].*?["”]\s+yazınızı okudum(\s+ve)?[\s,.]*/i,'');
+    ek=ek.trim()||'bilgi almak istiyorum';
+    if(ek.indexOf('\n')<0&&!/[.!?…]$/.test(ek)) ek+='.';
+    selam=selam.replace(/ web4medya,/i,',');   /* kaynak cümlesinde site adı zaten geçiyor */
+    if(/^[^.!?\n]*almak istiyorum\.$/.test(ek)&&ek.indexOf(' ve ')<0) return selam+kaynak(blog)+' ve '+ek;
+    return selam+kaynak(blog)+'. '+ek.charAt(0).toLocaleUpperCase('tr')+ek.slice(1);
   }
   function isle(a){
     if(!a||a.getAttribute('data-wa-kaynak')) return;
     var h=a.getAttribute('href')||''; if(h.indexOf(NO)<0) return;
     var m=h.match(/[?&]text=([^&#]*)/), eski='';
     if(m){ try{ eski=decodeURIComponent(m[1].replace(/\+/g,' ')); }catch(e){ eski=''; } }
-    var ek=eski.replace(/^\s*merhaba(lar)?\s*[,.!]?\s*/i,'').replace(/^web sitenizden ulaşıyorum(\s+ve)?\s*/i,'').trim();
-    if(ek) ek=' '+ek.charAt(0).toLocaleUpperCase('tr')+ek.slice(1);
-    var yeni='text='+encodeURIComponent('Merhaba, '+kaynak()+ek);
-    h = m ? h.replace(/([?&])text=[^&#]*/, '$1'+yeni) : h+(h.indexOf('?')<0?'?':'&')+yeni;
+    var yeni='text='+encodeURIComponent(mesaj(eski));
+    h = m ? h.replace(/([?&])text=[^&#]*/, function(x,b){ return b+yeni; }) : h+(h.indexOf('?')<0?'?':'&')+yeni;
     a.setAttribute('href',h); a.setAttribute('data-wa-kaynak','1');
   }
   var SEC='a[href*="wa.me/"],a[href*="api.whatsapp.com/"]';
