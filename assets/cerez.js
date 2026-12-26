@@ -11,7 +11,7 @@ var ilk=oku();
 
 /* izleme kapatılınca tarayıcıda kalan kimlikler silinir */
 function sil(){
-  try{localStorage.removeItem('w4t_v')}catch(e){}
+  try{localStorage.removeItem('w4t_v');localStorage.removeItem('_gcl_ls')}catch(e){}
   try{['w4t_s','w4t_pv','w4t_fp'].forEach(function(a){sessionStorage.removeItem(a)})}catch(e){}
   try{
     var alan=location.hostname,ust=alan.split('.').slice(-2).join('.'),
@@ -71,7 +71,7 @@ function kur(){
   +'<strong class="cz-b" id="cz-b">Çerez Tercihleri</strong>'
   +'<p class="cz-a">Zorunlu olanlar dışındaki kullanımları buradan açıp kapatabilirsiniz. Ayrıntılar <a href="/cerez-politikasi/">çerez politikasında</a> ve <a href="/gizlilik-politikasi/">gizlilik politikasında</a>.</p>'
   +'<div class="cz-s"><span><b>Zorunlu</b><small>Çerez tercihinizin kaydı ve sohbet kutusunun oturum bilgisi. Kimliğinizi içermez, kapatılamaz.</small></span><span class="cz-hep">Her zaman açık</span></div>'
-  +'<label class="cz-s"><span><b>Sahte tıklama koruması ve ölçüm</b><small>Reklamlarıma gelen sahte tıklamaları ayırt etmek için Web4Medya paneli ziyaretinizi kaydeder: rastgele bir ziyaretçi kimliği (1 yıllık çerez), IP adresi, cihaz bilgileri ve sayfadaki etkileşim. Panelde tanımlıysa Google etiketi de bu izinle yüklenir.</small></span><input type="checkbox" id="cz-k" role="switch"></label>'
+  +'<label class="cz-s"><span><b>Sahte tıklama koruması ve ölçüm</b><small>Reklamlarıma gelen sahte tıklamaları ayırt etmek için Web4Medya paneli ziyaretinizi kaydeder: rastgele bir ziyaretçi kimliği (1 yıllık çerez), IP adresi, cihaz bilgileri ve sayfadaki etkileşim. Reklam ölçümü ve yeniden pazarlama için kullandığım Google etiketi de bu izinle yüklenir.</small></span><input type="checkbox" id="cz-k" role="switch"></label>'
   +'<label class="cz-s"><span><b>Google Haritalar</b><small>İletişim sayfasındaki harita Google’dan yüklenir; Google bu sırada kendi çerezlerini kullanabilir.</small></span><input type="checkbox" id="cz-h" role="switch"></label>'
   +'<div class="cz-d"><button type="button" class="cz-red">Yalnızca zorunlular</button><button type="button" class="cz-kay">Seçimimi kaydet</button></div>';
   d.body.appendChild(p);
