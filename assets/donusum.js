@@ -4,7 +4,7 @@
    user_data boş gönderilir: yoksa Google sayfada yazan site e-postasını ziyaretçinin e-postası sanıp dönüşüme ekliyor. */
 (function(){
 'use strict';
-var HESAP='AW-18658546378',ETIKET={whatsapp:'NtNVCIjzvdUdEMqli8FF',arama:''},son={};
+var HESAP='AW-18658546378',ETIKET={whatsapp:'NtNVCIjzvdUdEMqli8FF',arama:'mDA0CK6_x9UdEMqli8FF'},son={};
 function say(e){
   var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
   if(!a||e.defaultPrevented||(e.type==='auxclick'&&e.button!==1))return;
